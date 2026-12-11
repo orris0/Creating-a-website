@@ -50,6 +50,8 @@ No Node.js, no `npm install`, no dependencies — earlier instructions said othe
 ```text
 Creating-a-website/
 ├── index.html                          # Project hub: feed, Event Lab, learning path
+├── lessons/
+│   └── event-delegation.html           # Lesson 1: one listener, many buttons
 ├── .nojekyll                           # Serve the static page as-is on GitHub Pages
 ├── .github/
 │   └── workflows/
@@ -57,7 +59,7 @@ Creating-a-website/
 └── README.md                           # This file
 ```
 
-That is the whole repository. Earlier versions of this README described `css/`, `js/`, `assets/`, `package.json`, and a LICENSE file that do not exist here; the structure above is the real one. No license file is present, so no license is claimed.
+Plus Lesson 1, [Event Delegation](lessons/event-delegation.html). That is the whole repository. Earlier versions of this README described `css/`, `js/`, `assets/`, `package.json`, and a LICENSE file that do not exist here; the structure above is the real one. No license file is present, so no license is claimed.
 
 ---
 
