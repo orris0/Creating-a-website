@@ -1,312 +1,151 @@
 # Creating a Website - HTML5 Event Development & Web Design
 
-Welcome to the **Group Website Project** for HTML5 event development and modern web design! This repository contains the source code, design patterns, and assets for building collaborative, accessible, and responsive websites.
+Welcome to the **Group Website Project** for HTML5 event development and modern web design. This repository is a small, hands-on learning hub: working browser-event demos, the patterns behind them, and links to the real projects those patterns now power.
 
-This project serves as a foundational resource for the [Family Media Network](https://github.com/orris0/orris0) initiative and supports HTML5 event development practices.
+It serves as a foundational resource for the [Family Media Network](https://orris0.vercel.app/) initiative. The main site code lives in [orris0/orris0](https://github.com/orris0/orris0); this repo is where the HTML5, CSS, and event-handling practice is kept simple enough to read in one sitting.
+
+**Project hub:** open `index.html` — on GitHub Pages, or straight from a clone. There is no build step.
 
 ---
 
 ## 🌐 Community & Collaboration
 
-### **Join Our Facebook Community**
-Connect with developers and designers working on HTML5 event development and web design:
+### Join Our Facebook Community
 
-- **[HTML5 Event Development & Web Design](https://www.facebook.com/groups/html5eventdev)** — Primary group for sharing techniques, discussing event handling, and collaborative web design projects
-- **[Family Media Network Community](https://www.facebook.com/groups/familymedianetwork)** — Broader community for social justice advocacy projects
+- **[HTML5 Event Development & web design](https://facebook.com/groups/749574875706084/)** — the related public group for HTML5, web design, and app-development collaboration. A refreshed name, description, tags, rules, and cover are prepared, but they have **not** been verified as applied by a group admin yet.
+- **[Family-media-network & community hub](https://www.facebook.com/familymedianetwork)** — the public Facebook Page for the shelter-advocacy work. Its website link, action button, and About text are still being finished.
+
+> Earlier versions of this README linked to guessed Facebook group URLs. Those were wrong and have been replaced with the verified links above. There is no published private membership group link: the planned Exclusive Members group has not been verified as created.
 
 ---
 
 ## 🚀 Getting Started
 
-Follow these instructions to get a copy of the project up and running on your local machine for development and testing.
-
-### Prerequisites
-
-Make sure you have Node.js and npm installed:
-- [Node.js](https://nodejs.org/) (v16.x or later recommended)
-- `npm` (comes bundled with Node.js)
-
-### Installation
+No Node.js, no `npm install`, no dependencies — earlier instructions said otherwise, but this repo has never had a `package.json`. It is plain HTML, CSS, and JavaScript in one file.
 
 1. **Clone the repository**
+
    ```bash
-   git clone https://github.com/orris0/creating-a-website.git
-   cd creating-a-website
+   git clone https://github.com/orris0/Creating-a-website.git
+   cd Creating-a-website
    ```
 
-2. **Install dependencies**
+2. **Open the page**
+
+   Open `index.html` in any modern browser, or serve the folder if you prefer:
+
    ```bash
-   npm install
+   python3 -m http.server 8000
+   # then visit http://localhost:8000
    ```
 
-3. **Start the development server**
-   ```bash
-   npm start
-   ```
+3. **Edit it**
 
-   The site will be available at `http://localhost:3000` (or your configured port)
+   Everything — markup, styles, and script — is in `index.html`, so it also opens cleanly in a phone editor such as Acode.
 
 ---
 
-## 🎨 Features & Learning Objectives
-
-### **HTML5 Event Development**
-- Event listener patterns and best practices
-- DOM manipulation using semantic HTML5
-- Event delegation for scalable interactions
-- Custom event handling and bubbling control
-
-### **Modern Web Design**
-- **Responsive Design:** Mobile-first approach using CSS Grid and Flexbox
-- **Semantic HTML5:** Proper markup for accessibility and SEO
-- **Cross-browser Compatibility:** Testing across modern browsers
-- **Performance Optimization:** Fast load times and smooth interactions
-- **Accessibility (WCAG 2.1):** Ensuring usability for all users
-
-### **Interactive Components**
-- Form validation and submission handling
-- Dynamic content loading
-- Animated transitions and effects
-- User interaction feedback systems
-
----
-
-## 📂 Project Structure
+## 📂 Actual Project Structure
 
 ```text
-creating-a-website/
-├── index.html                 # Main landing page (HTML5 semantic markup)
-├── css/
-│   ├── style.css             # Primary stylesheet
-│   ├── responsive.css        # Mobile and breakpoint styles
-│   └── normalize.css         # Cross-browser consistency
-├── js/
-│   ├── main.js               # Event handlers and interactive logic
-│   ├── utils.js              # Helper functions and utilities
-│   └── event-handlers.js     # Custom event management
-├── assets/
-│   ├── images/               # Optimized imagery
-│   ├── fonts/                # Web font files
-│   └── icons/                # SVG and icon assets
-├── package.json              # Node.js dependencies and scripts
-└── README.md                 # This file
+Creating-a-website/
+├── index.html                          # Project hub: feed, Event Lab, learning path
+├── .nojekyll                           # Serve the static page as-is on GitHub Pages
+├── .github/
+│   └── workflows/
+│       └── notify-site.yml             # On push, dispatch a rebuild notice to orris0/orris0
+└── README.md                           # This file
 ```
+
+That is the whole repository. Earlier versions of this README described `css/`, `js/`, `assets/`, `package.json`, and a LICENSE file that do not exist here; the structure above is the real one. No license file is present, so no license is claimed.
 
 ---
 
-## 📚 Learning Resources
+## 🎨 What's in the hub
 
-### Foundational Books & References
-This project is based on industry-standard web development resources:
+### HTML5 Event Lab (working, page-only demos)
 
-1. **Creating a Website: The Missing Manual** — Navigation principles and accessibility paradigms
-2. **Practical HTML5 Projects** — Semantic page zoning and structured markup
-3. **CSS Secrets** — Modern styling techniques and layout patterns
-4. **jQuery: Novice to Ninja** — Interactive scripting and DOM manipulation
+1. **Click** — `addEventListener('click', …)` with `aria-live` feedback
+2. **Input** — live preview and character count as you type
+3. **Keyboard** — `keydown` reporting `event.key` and `event.code`
+4. **Form** — validation with `preventDefault()`; the form submits nowhere
+5. **Drag & touch** — Pointer Events (`pointerdown` / `pointermove` / `pointerup`) unifying mouse and touch
+6. **Delegation** — one listener handling every Like button in the feed
 
-### Key Concepts
+Nothing typed, tapped, or dragged in the demos is sent, saved, or published.
 
-#### Event Handling
+### Feed, search, and filters
+
+The deep-purple glass, Facebook-style theme from the Family Media Network dashboard, adapted for learning: top bar, cover and profile header, section tabs, All Feeds / Learn / Projects / Community filters, live search, an item counter, and a light/dark toggle. Every card links to an actual file in this repo or a live Family Media Network project — no invented lessons, members, or statistics.
+
+### Modern web design practice
+
+- **Semantic HTML5:** header, nav, main sections, articles, footer
+- **Responsive:** mobile-first CSS Grid and Flexbox
+- **Accessible:** labels, focus outlines, `aria-pressed`, `aria-live`, keyboard-operable demos
+- **No dependencies:** system fonts, inline CSS/JS, fast on a phone
+
+---
+
+## 📚 Learning Path
+
+1. **Semantic HTML5** — read `index.html` top to bottom.
+2. **Responsive CSS** — glass panels, gradients, and Grid, in the spirit of *CSS Secrets*.
+3. **Events** — work through the Event Lab, then find the same patterns in the live dashboard and the StretchTek visual guide.
+4. **jQuery ideas, modern JavaScript** — selection, delegation, and interaction concepts from *jQuery: Novice to Ninja*, written here without a library.
+5. **Ship it** — GitHub Pages for static pages like this one; Vercel for the Family Media Network itself.
+
+Foundational reading: *Creating a Website: The Missing Manual*, *Practical HTML5 Projects*, *CSS Secrets*, and *jQuery: Novice to Ninja*.
+
 ```javascript
-// Event listener pattern
-document.getElementById('myButton').addEventListener('click', function(event) {
-  event.preventDefault();
-  // Your event logic here
+// Event delegation: one listener, many buttons
+cards.addEventListener('click', (event) => {
+  const button = event.target.closest('.like');
+  if (!button) return;
+  button.textContent = '♥ Liked';
 });
-
-// Event delegation for dynamic elements
-document.addEventListener('click', function(event) {
-  if (event.target.matches('.dynamic-element')) {
-    // Handle dynamic element clicks
-  }
-});
-```
-
-#### Semantic HTML5
-```html
-<header>
-  <nav aria-label="Main navigation">
-    <!-- Navigation content -->
-  </nav>
-</header>
-<main>
-  <article>
-    <section>
-      <!-- Organized content -->
-    </section>
-  </article>
-</main>
-<footer>
-  <!-- Footer content -->
-</footer>
-```
-
-#### Responsive CSS
-```css
-/* Mobile-first approach */
-.container {
-  width: 100%;
-  padding: 1rem;
-}
-
-/* Tablet and larger */
-@media (min-width: 768px) {
-  .container {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-  }
-}
 ```
 
 ---
 
 ## 🔗 Integration with Family Media Network
 
-This repository provides the **foundational HTML5 and web design patterns** used in the [Family Media Network](https://github.com/orris0/orris0) project.
+| Surface | What it is | Status |
+| --- | --- | --- |
+| [orris0.vercel.app](https://orris0.vercel.app/) | Free public hub: resources, rights, reports, letters, helplines | Live |
+| [Home dashboard](https://orris0.vercel.app/#dashboard) | v3.5 glass dashboard: toggle, filters, live search | Live |
+| [Shelter Oversight](https://orris0.vercel.app/oversight/) | Records, dossiers, letters, helplines | Live; forms are browser-only |
+| [Membership Hub](https://orris0.vercel.app/membership/) | Main Free, Exclusive, Family & Advocates tiers | Live; **checkout disabled** |
+| [StretchTek Bermuda visual guide](https://orris0.vercel.app/stretchtek-bermuda/#visual-guide) | Featured project, published with permission | Live |
+| [Facebook Page](https://www.facebook.com/familymedianetwork) | Family-media-network & community hub | Essentials still being finished |
+| [HTML5 group](https://facebook.com/groups/749574875706084/) | Related public developer group | Fix pack not verified as applied |
 
-### How It's Used
-- **Template structure** for semantic HTML5 pages
-- **CSS patterns** for responsive, accessible layouts
-- **Event handling examples** for interactive components
-- **Design best practices** for social justice advocacy sites
+**Membership, accurately:** Exclusive is planned as a **one-time donation of $10 or more for lifetime access** when checkout opens — no monthly subscription. Checkout, sign-in, and family-code verification are disabled until Stripe, Supabase, the private group, and launch tests are confirmed. Emergency help, helplines, rights information, public reports, and public letters stay free. The Family Media Network does not provide legal advice, confidential intake, or emergency assistance; accounts published there are allegations with a standing right of reply.
 
-### Related Repositories
+### Related repositories
+
 - [orris0/orris0](https://github.com/orris0/orris0) — Family Media Network (main project)
-- [academicpages.github.io](https://github.com/orris0/academicpages.github.io) — Portfolio framework
-- [css-secrets](https://github.com/orris0/css-secrets) — Advanced CSS techniques
-- [jquery-novice-to-ninja](https://github.com/orris0/jquery-novice-to-ninja) — Interactive scripting
+- [orris0/academicpages.github.io](https://github.com/orris0/academicpages.github.io) — professional profile, portfolio, and teaching site
 
----
-
-## 🛠️ Development Workflow
-
-### Local Testing
-```bash
-# Install dependencies
-npm install
-
-# Start development server
-npm start
-
-# View at http://localhost:3000
-```
-
-### Code Quality
-- Follow semantic HTML5 standards
-- Ensure WCAG 2.1 accessibility compliance
-- Test on multiple browsers and devices
-- Optimize images and assets
-
-### Best Practices
-- Use semantic HTML elements (`<header>`, `<nav>`, `<main>`, `<article>`, `<footer>`)
-- Implement proper event delegation
-- Write maintainable, commented code
-- Validate markup using [W3C Validator](https://validator.w3.org/)
-
----
-
-## 📝 Code Examples
-
-### HTML5 Event Handling
-```html
-<button id="submitBtn" aria-label="Submit form">Submit</button>
-
-<script>
-  const submitBtn = document.getElementById('submitBtn');
-  submitBtn.addEventListener('click', (event) => {
-    event.preventDefault();
-    console.log('Button clicked!');
-  });
-</script>
-```
-
-### Responsive Grid Layout
-```css
-.grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-  gap: 1.5rem;
-}
-
-.grid-item {
-  padding: 1rem;
-  border: 1px solid #ddd;
-}
-```
+Earlier links to `css-secrets` and `jquery-novice-to-ninja` repositories were removed: those repos do not exist under this account. The books remain in the reading list above.
 
 ---
 
 ## 🤝 Contributing
 
-We welcome contributions! To contribute:
+1. Fork this repository and create a focused branch.
+2. Make one clear change with descriptive commits.
+3. Test on a phone and with a keyboard; keep demos page-only unless a real backend exists.
+4. Open a pull request explaining what a learner gets from the change.
 
-1. **Fork this repository**
-2. **Create a feature branch**
-   ```bash
-   git checkout -b feature/your-feature-name
-   ```
-3. **Make your changes** with clear, descriptive commits
-4. **Test thoroughly** across browsers and devices
-5. **Push to your fork**
-   ```bash
-   git push origin feature/your-feature-name
-   ```
-6. **Submit a Pull Request** with a detailed description
+Group rules we build by: stay on topic, explain your post, no spam or unsafe contact solicitations, be constructive, credit sources, and mark solved questions.
 
-### Before Contributing
-- Review our design patterns in existing files
-- Follow HTML5 semantic standards
-- Ensure accessibility compliance
-- Test on mobile devices
-
-### Join Our Community
-Discuss your ideas and get feedback in our Facebook groups:
-- [HTML5 Event Development & Web Design](https://www.facebook.com/groups/html5eventdev)
-- [Family Media Network](https://www.facebook.com/groups/familymedianetwork)
-
----
-
-## 📋 Checklist for Web Design Projects
-
-- [ ] Semantic HTML5 markup used throughout
-- [ ] CSS follows mobile-first approach
-- [ ] Tested on at least 3 different browsers
-- [ ] Responsive design tested on mobile, tablet, desktop
-- [ ] WCAG 2.1 accessibility standards met
-- [ ] Images optimized for web
-- [ ] JavaScript is unobtrusive and performant
-- [ ] Forms include proper validation
-- [ ] Keyboard navigation fully functional
-- [ ] Screen reader compatible
-
----
+**Safety:** never commit secrets, tokens, member lists, personal or survivor records, or private media. Do not invent members, statistics, lessons, prices, or completion claims — if a surface is planned or disabled, say so.
 
 ## 🐛 Reporting Issues
 
-Found a bug or have a suggestion? Please open an [Issue](https://github.com/orris0/creating-a-website/issues) with:
-- Clear title describing the problem
-- Steps to reproduce the issue
-- Expected vs. actual behavior
-- Browser and device information
-- Screenshots when helpful
+Open an [Issue](https://github.com/orris0/Creating-a-website/issues) with a clear title, steps to reproduce, expected vs. actual behavior, and your browser and device.
 
 ---
 
-## 📄 License
-
-This project is part of the Family Media Network advocacy initiative. See LICENSE file for details.
-
----
-
-## 📞 Support & Contact
-
-- **GitHub Issues:** Report bugs and feature requests
-- **Facebook Groups:** Connect with our community
-- **Main Project:** [Family Media Network](https://github.com/orris0/orris0)
-
----
-
-**Happy Coding! 🎨💻**
-
-*Last Updated: October 2026*
-*Built with ❤️ for HTML5 event development and accessible web design*
+*Last updated: December 11, 2026 — hub added, links verified, structure and setup corrected to match the actual repository.*

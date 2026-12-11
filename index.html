@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Creating a Website — HTML5 Event Development &amp; Web Design</title>
+<meta name="description" content="The Group Website Project for HTML5 event development and web design: working event demos, real Family Media Network projects, and the HTML5 community.">
+<style>
+:root{--bg:#130e22;--panel:rgba(255,255,255,.07);--panel2:rgba(255,255,255,.11);--text:#f5f1ff;--muted:#c9bfe6;--line:rgba(255,255,255,.16);--pink:#ec4899;--violet:#8b5cf6;--cyan:#22d3ee;--accent:#a78bfa}
+body.light{--bg:#f4f0ff;--panel:rgba(255,255,255,.82);--panel2:#fff;--text:#211743;--muted:#554a7a;--line:rgba(60,30,120,.18);--accent:#6d28d9}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:radial-gradient(900px 500px at 15% -5%,rgba(236,72,153,.28),transparent 60%),radial-gradient(900px 500px at 90% 0,rgba(34,211,238,.18),transparent 60%),var(--bg);color:var(--text);line-height:1.55}
+a{color:var(--cyan)}body.light a{color:#0e7490}
+.wrap{max-width:1080px;margin:auto;padding:0 16px 48px}
+.topbar{position:sticky;top:0;z-index:10;backdrop-filter:blur(14px);background:rgba(19,14,34,.78);border-bottom:1px solid var(--line)}
+body.light .topbar{background:rgba(244,240,255,.88)}
+.topbar .in{max-width:1080px;margin:auto;padding:10px 16px;display:flex;align-items:center;gap:12px}
+.logo{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-weight:800;color:#fff;background:linear-gradient(135deg,var(--pink),var(--violet),var(--cyan));flex:none}
+.brand{font-weight:800}.brand small{display:block;color:var(--muted);font-weight:500;font-size:12px}
+.spacer{flex:1}
+button,.btn{font:inherit;cursor:pointer;border:1px solid var(--line);background:var(--panel2);color:var(--text);border-radius:999px;padding:9px 16px;text-decoration:none;display:inline-block}
+button.primary,.btn.primary{background:linear-gradient(135deg,var(--pink),var(--violet));color:#fff;border:0;font-weight:700}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--cyan);outline-offset:2px}
+.cover{margin-top:18px;border:1px solid var(--line);border-radius:24px;padding:34px 22px;background:linear-gradient(135deg,rgba(236,72,153,.32),rgba(139,92,246,.30) 45%,rgba(34,211,238,.22)),var(--panel);backdrop-filter:blur(10px)}
+.cover h1{font-size:clamp(28px,6vw,46px);line-height:1.12;margin:8px 0}
+.eyebrow{text-transform:uppercase;letter-spacing:.14em;font-size:12px;font-weight:800;color:var(--accent)}
+.muted{color:var(--muted)}
+.profile{display:flex;gap:14px;align-items:center;margin-top:18px;flex-wrap:wrap}
+.avatar{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;font-size:24px;font-weight:800;color:#fff;background:linear-gradient(135deg,var(--violet),var(--cyan));border:3px solid var(--line)}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:16px 2px 4px}
+.tabs a{white-space:nowrap;text-decoration:none;color:var(--text);background:var(--panel);border:1px solid var(--line);padding:9px 16px;border-radius:999px;font-weight:650}
+.grid{display:grid;gap:16px}@media(min-width:860px){.grid.side{grid-template-columns:300px 1fr}.cards{grid-template-columns:1fr 1fr}}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:20px;backdrop-filter:blur(10px)}
+section{margin-top:22px}h2{margin:0 0 8px;font-size:24px}h3{margin:0 0 6px}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+.filters button[aria-pressed="true"]{background:linear-gradient(135deg,var(--pink),var(--violet));color:#fff;border:0;font-weight:700}
+input,select{width:100%;font:inherit;padding:12px 14px;border-radius:14px;border:1px solid var(--line);background:var(--panel2);color:var(--text)}
+.cards{display:grid;gap:14px;margin-top:14px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px}
+.tag{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:4px 10px;border-radius:999px;background:rgba(139,92,246,.25);margin-bottom:10px}
+.card p{color:var(--muted)}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;align-items:center}
+code,pre{font-family:ui-monospace,Menlo,Consolas,monospace}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;background:rgba(0,0,0,.28);border:1px solid var(--line);border-radius:14px;padding:14px;font-size:13px}
+body.light pre{background:rgba(60,30,120,.07)}
+#dragZone{position:relative;height:170px;border:2px dashed var(--line);border-radius:16px;overflow:hidden;touch-action:none}
+#dragChip{position:absolute;left:16px;top:16px;padding:12px 18px;border-radius:999px;color:#fff;font-weight:800;background:linear-gradient(135deg,var(--pink),var(--cyan));cursor:grab;user-select:none}
+#keyBox{border:2px dashed var(--line);border-radius:16px;padding:18px}
+.log{min-height:24px;color:var(--muted)}
+footer{margin-top:30px;color:var(--muted);font-size:14px}
+</style>
+</head>
+<body>
+<header class="topbar"><div class="in">
+<div class="logo" aria-hidden="true">&lt;/&gt;</div>
+<div class="brand">Creating a Website<small>HTML5 Event Development &amp; Web Design</small></div>
+<div class="spacer"></div>
+<button id="themeToggle" type="button" aria-pressed="false">☀ Light</button>
+</div></header>
+
+<div class="wrap">
+<div class="cover">
+<p class="eyebrow">Group Website Project · Family Media Network</p>
+<h1>Learn HTML5 events by building real pages.</h1>
+<p>Working click, input, keyboard, form, and drag demos — plus the real Family Media Network projects those patterns now power. No build step, no dependencies: open <code>index.html</code> and it runs.</p>
+<div class="profile">
+<div class="avatar" aria-hidden="true">F</div>
+<div><strong>Family Media Network learning hub</strong><br><span class="muted">HTML5 · CSS Secrets · jQuery: Novice to Ninja experience</span></div>
+<div class="spacer"></div>
+<a class="btn primary" href="#event-lab">Try the Event Lab</a>
+<a class="btn" href="https://facebook.com/groups/749574875706084/">HTML5 group</a>
+</div>
+</div>
+
+<nav class="tabs" aria-label="Sections">
+<a href="#feed">Feed</a><a href="#event-lab">Event Lab</a><a href="#learning-path">Learning Path</a><a href="#community">Community</a><a href="#contributing">Contributing</a>
+</nav>
+
+<section id="feed" class="grid side">
+<aside class="panel">
+<h2>About</h2>
+<p class="muted">A foundational, hands-on resource for the Family Media Network: semantic HTML5, responsive CSS, and event-driven JavaScript, learned on live community projects.</p>
+<p><strong>Real files in this repo:</strong> this page, the README, and one GitHub Actions workflow. Nothing here claims lessons or members that do not exist.</p>
+<p class="muted">📌 Emergency help, helplines, rights information, public reports, and public letters on the Family Media Network stay free.</p>
+<p><a href="https://orris0.vercel.app/">Family Media Network home →</a></p>
+</aside>
+
+<div class="panel">
+<h2>Project feed</h2>
+<p class="muted" id="counter" aria-live="polite"></p>
+<label for="search"><strong>Search projects, lessons, or community</strong></label>
+<input id="search" type="search" placeholder="Try: events, membership, StretchTek…">
+<div class="filters" role="group" aria-label="Filter feed">
+<button type="button" data-filter="all" aria-pressed="true">All Feeds</button>
+<button type="button" data-filter="learn" aria-pressed="false">Learn</button>
+<button type="button" data-filter="projects" aria-pressed="false">Projects</button>
+<button type="button" data-filter="community" aria-pressed="false">Community</button>
+</div>
+<div class="cards" id="cards">
+<article class="card" data-type="learn" data-search="event lab click input keyboard form drag pointer demos javascript">
+<span class="tag">Learn · This page</span><h3>HTML5 Event Lab</h3>
+<p>Five working demos below: click, input, keyboard, form validation, and pointer drag. Page-only — nothing is sent or saved.</p>
+<div class="actions"><a class="btn primary" href="#event-lab">Open demos</a><button type="button" class="like">♡ Like</button></div></article>
+
+<article class="card" data-type="learn" data-search="readme getting started structure contributing repository">
+<span class="tag">Learn · Repo file</span><h3>README &amp; getting started</h3>
+<p>The accurate repo guide: actual structure, how to run it with no npm install, learning path, and contributing rules.</p>
+<div class="actions"><a class="btn" href="https://github.com/orris0/Creating-a-website/blob/main/README.md">Read README</a><button type="button" class="like">♡ Like</button></div></article>
+
+<article class="card" data-type="learn" data-search="github actions workflow notify site dispatch yaml automation">
+<span class="tag">Learn · Repo file</span><h3>Notify-site workflow</h3>
+<p>The repo's one GitHub Actions workflow: on push to main it sends a repository dispatch to the Family Media Network site repo.</p>
+<div class="actions"><a class="btn" href="https://github.com/orris0/Creating-a-website/blob/main/.github/workflows/notify-site.yml">View workflow</a><button type="button" class="like">♡ Like</button></div></article>
+
+<article class="card" data-type="projects" data-search="family media network dashboard glass feed search filters home">
+<span class="tag">Projects · Live</span><h3>Family Media Network dashboard</h3>
+<p>The v3.5 deep-purple glass dashboard on the live home page: light/dark toggle, feed filters, and live search over real projects.</p>
+<div class="actions"><a class="btn primary" href="https://orris0.vercel.app/#dashboard">Open dashboard</a><button type="button" class="like">♡ Like</button></div></article>
+
+<article class="card" data-type="projects" data-search="membership hub facebook theme tiers donation lifetime vault">
+<span class="tag">Projects · Live</span><h3>Membership Hub</h3>
+<p>Facebook-style group theme in production. Exclusive is a one-time donation of $10 or more for lifetime access when checkout opens — checkout is disabled today.</p>
+<div class="actions"><a class="btn" href="https://orris0.vercel.app/membership/">Open membership</a><button type="button" class="like">♡ Like</button></div></article>
+
+<article class="card" data-type="projects" data-search="shelter oversight records dossiers letters helplines advocacy">
+<span class="tag">Projects · Live</span><h3>Shelter Oversight</h3>
+<p>Public dashboard, documented records, dossiers, letters, and helplines. Accounts are allegations, with a standing right of reply.</p>
+<div class="actions"><a class="btn" href="https://orris0.vercel.app/oversight/">Open oversight</a><button type="button" class="like">♡ Like</button></div></article>
+
+<article class="card" data-type="projects" data-search="stretchtek bermuda ceiling visual guide hotspots finish studio">
+<span class="tag">Projects · Live</span><h3>StretchTek Bermuda visual guide</h3>
+<p>Featured project published with permission: tappable photo hotspots, feature cards, and an interactive Finish Studio — event handling on a real business page.</p>
+<div class="actions"><a class="btn" href="https://orris0.vercel.app/stretchtek-bermuda/#visual-guide">Open visual guide</a><button type="button" class="like">♡ Like</button></div></article>
+
+<article class="card" data-type="community" data-search="facebook html5 event development web design group">
+<span class="tag">Community · Facebook</span><h3>HTML5 Event Development &amp; web design</h3>
+<p>The related public Facebook group for HTML5, web design, and app-development collaboration. A prepared fix pack and cover have not been verified as applied yet.</p>
+<div class="actions"><a class="btn" href="https://facebook.com/groups/749574875706084/">Visit group</a><button type="button" class="like">♡ Like</button></div></article>
+
+<article class="card" data-type="community" data-search="facebook page family media network community hub">
+<span class="tag">Community · Facebook</span><h3>Family-media-network &amp; community hub</h3>
+<p>The public Facebook Page for the advocacy work. Page website link, action button, and About text are still being finished.</p>
+<div class="actions"><a class="btn" href="https://www.facebook.com/familymedianetwork">Visit Page</a><button type="button" class="like">♡ Like</button></div></article>
+</div>
+<p class="muted" id="empty" hidden>No cards match. Clear the search or pick All Feeds.</p>
+<p class="muted">Likes are a page-only event demo — not sent or saved.</p>
+</div>
+</section>
+
+<section id="event-lab" class="panel">
+<p class="eyebrow">Working demos · Page-only</p>
+<h2>HTML5 Event Lab</h2>
+<p class="muted">Every demo runs in your browser only. Nothing you type, tap, or drag here is sent, saved, or published.</p>
+<div class="cards">
+<article class="card"><span class="tag">click</span><h3>1. Click event</h3>
+<p><code>addEventListener('click', …)</code> with a counter and <code>aria-live</code> feedback.</p>
+<button type="button" id="clickDemo" class="primary">Click me</button>
+<p class="log" id="clickLog" aria-live="polite">0 clicks</p></article>
+
+<article class="card"><span class="tag">input</span><h3>2. Input event</h3>
+<label for="nameInput">Type a project name</label>
+<input id="nameInput" type="text" maxlength="60" placeholder="My HTML5 project">
+<p class="log" id="inputLog" aria-live="polite">Preview appears as you type.</p></article>
+
+<article class="card"><span class="tag">keydown</span><h3>3. Keyboard event</h3>
+<div id="keyBox" tabindex="0">Tap here, then press a key (on a phone, use a connected keyboard or skip to the drag demo).</div>
+<p class="log" id="keyLog" aria-live="polite">No key yet.</p></article>
+
+<article class="card"><span class="tag">submit</span><h3>4. Form validation</h3>
+<form id="demoForm" novalidate>
+<label for="emailInput">Email for the demo</label>
+<input id="emailInput" type="email" placeholder="you@example.com" autocomplete="off">
+<div class="actions"><button type="submit" class="primary">Validate</button></div>
+</form>
+<p class="log" id="formLog" aria-live="polite">This form does not submit anywhere.</p></article>
+
+<article class="card"><span class="tag">pointerdown / move / up</span><h3>5. Drag &amp; touch</h3>
+<p>Pointer Events unify mouse and touch. Drag the chip.</p>
+<div id="dragZone"><div id="dragChip">Drag me</div></div>
+<p class="log" id="dragLog" aria-live="polite">Position: 16, 16</p></article>
+
+<article class="card"><span class="tag">delegation</span><h3>6. Event delegation</h3>
+<p>The feed above uses one listener for every Like button:</p>
+<pre>cards.addEventListener('click', (event) =&gt; {
+  const button = event.target.closest('.like');
+  if (!button) return;
+  button.textContent = '♥ Liked';
+});</pre></article>
+</div>
+</section>
+
+<section id="learning-path" class="panel">
+<h2>Learning path</h2>
+<ol>
+<li><strong>Semantic HTML5</strong> — header, nav, main, section, article, footer; read this page's source.</li>
+<li><strong>Responsive CSS</strong> — mobile-first Grid/Flexbox, glass panels, gradients, from <em>CSS Secrets</em> patterns.</li>
+<li><strong>Events</strong> — the Event Lab above, then the same patterns in the live dashboard and StretchTek guide.</li>
+<li><strong>jQuery ideas, modern JavaScript</strong> — selection, delegation, and animation concepts from <em>jQuery: Novice to Ninja</em>, written here without a library.</li>
+<li><strong>Ship it</strong> — GitHub Pages for static pages; the Family Media Network itself runs on Vercel from <a href="https://github.com/orris0/orris0">orris0/orris0</a>.</li>
+</ol>
+<p class="muted">Foundational reading: <em>Creating a Website: The Missing Manual</em>, <em>Practical HTML5 Projects</em>, <em>CSS Secrets</em>, <em>jQuery: Novice to Ninja</em>.</p>
+</section>
+
+<section id="community" class="panel">
+<h2>Community</h2>
+<p>Discuss projects in the <a href="https://facebook.com/groups/749574875706084/">HTML5 Event Development &amp; web design group</a>, and follow the advocacy work on the <a href="https://www.facebook.com/familymedianetwork">Family-media-network &amp; community hub Page</a>.</p>
+<p class="muted">Group rules we build by: stay on topic, explain your post, no spam or unsafe contact solicitations, be constructive, credit sources, and mark solved questions. The refreshed name, rules, tags, and cover are prepared but not yet verified as applied by a group admin.</p>
+</section>
+
+<section id="contributing" class="panel">
+<h2>Contributing</h2>
+<p>Fork <a href="https://github.com/orris0/Creating-a-website">orris0/Creating-a-website</a>, make one focused change, test it on a phone, and open a pull request. Keep demos page-only unless a real backend exists, never commit secrets or personal records, and do not invent members, stats, or lessons.</p>
+</section>
+
+<footer>
+<p><a href="https://orris0.vercel.app/">← Family Media Network home</a> · <a href="https://github.com/orris0/Creating-a-website">Repository</a> · <a href="https://github.com/orris0/Creating-a-website/issues">Issues</a></p>
+<p>Creating a Website — HTML5 Event Development &amp; Web Design. Membership checkout on the Family Media Network is not open yet; emergency help, helplines, rights, public reports, and letters stay free. Not legal advice.</p>
+</footer>
+</div>
+
+<script>
+(function () {
+  'use strict';
+  var toggle = document.getElementById('themeToggle');
+  function setTheme(light) {
+    document.body.classList.toggle('light', light);
+    toggle.setAttribute('aria-pressed', String(light));
+    toggle.textContent = light ? '☾ Dark' : '☀ Light';
+    try { localStorage.setItem('caw-theme', light ? 'light' : 'dark'); } catch (e) {}
+  }
+  try { setTheme(localStorage.getItem('caw-theme') === 'light'); } catch (e) {}
+  toggle.addEventListener('click', function () { setTheme(!document.body.classList.contains('light')); });
+
+  var cards = document.getElementById('cards');
+  var items = Array.prototype.slice.call(cards.querySelectorAll('.card'));
+  var search = document.getElementById('search');
+  var counter = document.getElementById('counter');
+  var empty = document.getElementById('empty');
+  var filter = 'all';
+  function apply() {
+    var q = search.value.trim().toLowerCase(), shown = 0;
+    items.forEach(function (card) {
+      var ok = (filter === 'all' || card.dataset.type === filter) &&
+        (!q || (card.dataset.search + ' ' + card.textContent).toLowerCase().indexOf(q) !== -1);
+      card.hidden = !ok; if (ok) shown++;
+    });
+    counter.textContent = 'Showing ' + shown + ' of ' + items.length + ' real cards';
+    empty.hidden = shown !== 0;
+  }
+  document.querySelector('.filters').addEventListener('click', function (event) {
+    var b = event.target.closest('[data-filter]'); if (!b) return;
+    filter = b.dataset.filter;
+    this.querySelectorAll('[data-filter]').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+    apply();
+  });
+  search.addEventListener('input', apply); apply();
+
+  cards.addEventListener('click', function (event) {
+    var button = event.target.closest('.like'); if (!button) return;
+    var liked = button.textContent.indexOf('♥') === 0;
+    button.textContent = liked ? '♡ Like' : '♥ Liked';
+  });
+
+  var clicks = 0;
+  document.getElementById('clickDemo').addEventListener('click', function () {
+    clicks++; document.getElementById('clickLog').textContent = clicks + (clicks === 1 ? ' click' : ' clicks') + ' — handled on this page only.';
+  });
+  document.getElementById('nameInput').addEventListener('input', function () {
+    document.getElementById('inputLog').textContent = this.value ? 'Preview: “' + this.value + '” (' + this.value.length + ' characters)' : 'Preview appears as you type.';
+  });
+  document.getElementById('keyBox').addEventListener('keydown', function (event) {
+    document.getElementById('keyLog').textContent = 'Key: ' + event.key + ' · Code: ' + event.code;
+  });
+  document.getElementById('demoForm').addEventListener('submit', function (event) {
+    event.preventDefault();
+    var v = document.getElementById('emailInput').value.trim();
+    document.getElementById('formLog').textContent = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)
+      ? 'Looks like a valid email. Demo only — nothing was sent.'
+      : 'Please enter an email like you@example.com. Nothing was sent.';
+  });
+
+  var chip = document.getElementById('dragChip'), zone = document.getElementById('dragZone'), drag = null;
+  chip.addEventListener('pointerdown', function (event) {
+    drag = { x: event.clientX - chip.offsetLeft, y: event.clientY - chip.offsetTop };
+    chip.setPointerCapture(event.pointerId);
+  });
+  chip.addEventListener('pointermove', function (event) {
+    if (!drag) return;
+    var x = Math.max(0, Math.min(event.clientX - drag.x, zone.clientWidth - chip.offsetWidth));
+    var y = Math.max(0, Math.min(event.clientY - drag.y, zone.clientHeight - chip.offsetHeight));
+    chip.style.left = x + 'px'; chip.style.top = y + 'px';
+    document.getElementById('dragLog').textContent = 'Position: ' + Math.round(x) + ', ' + Math.round(y);
+  });
+  ['pointerup', 'pointercancel'].forEach(function (name) { chip.addEventListener(name, function () { drag = null; }); });
+})();
+</script>
+</body>
+</html>
